@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet Stream Clean - Request a Quote</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💧 JET STREAM CLEAN</h1>
+            <p>Request Your Free Commercial Cleaning Quote</p>
+        </div>
+
+        <div class="form-content">
+            <div id="successMessage" class="success-message">
+                ✓ Thank you! Your request has been submitted. We'll contact you within 24 hours.
+            </div>
+            
+            <div id="errorMessage" class="error-message">
+                ⚠ Please fill in all required fields before submitting.
+            </div>
+
+            <form id="intakeForm">
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h2 class="section-title">Contact Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessName">Business Name <span class="required">*</span></label>
+                        <input type="text" id="businessName" name="businessName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="industry">Type of Industry/Business <span class="required">*</span></label>
+                        <input type="text" id="industry" name="industry" placeholder="e.g., Restaurant, Office, Medical Facility, Retail Store, etc." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Business Address <span class="required">*</span></label>
+                        <input type="text" id="address" name="address" placeholder="Street Address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="city" name="city" placeholder="City" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="state" name="state" placeholder="State (e.g., Alabama)" value="Alabama" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="zip" name="zip" placeholder="ZIP Code" required>
+                    </div>
+                </div>
+
+                <!-- Services Interested In -->
+                <div class="form-section">
+                    <h2 class="section-title">Services Interested In</h2>
+                    <p style="margin-bottom: 15px; color: #666;">Select all services that apply:</p>
+                    
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="floorCare" name="services" value="Floor Care">
+                            <label for="floorCare">Floor Care</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="janitorial" name="services" value="Janitorial Services">
+                            <label for="janitorial">Janitorial Services</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="laundry" name="services" value="Laundry & Linen">
+                            <label for="laundry">Laundry & Linen</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="pestControl" name="services" value="Pest Control (Alabama)">
+                            <label for="pestControl">Pest Control (Alabama)</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="window" name="services" value="Window Cleaning">
+                            <label for="window">Window Cleaning</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="carpet" name="services" value="Carpet Cleaning">
+                            <label for="carpet">Carpet Cleaning</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="pressure" name="services" value="Soft Wash">
+                            <label for="pressure">Soft Wash</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="disinfection" name="services" value="Disinfection Services">
+                            <label for="disinfection">Disinfection Services</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="postConstruction" name="services" value="Post-Construction Cleanup">
+                            <label for="postConstruction">Post-Construction Cleanup</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="bathroom" name="services" value="Restroom Services">
+                            <label for="bathroom">Restroom Services</label>
+                        </div>
+
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="eventCleanup" name="services" value="Event Cleanup">
+                            <label for="eventCleanup">Event Cleanup</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Details -->
+                <div class="form-section">
+                    <h2 class="section-title">Additional Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="squareFootage">Approximate Square Footage</label>
+                        <input type="text" id="squareFootage" name="squareFootage" placeholder="e.g., 5,000 sq ft">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="frequency">Desired Cleaning Frequency</label>
+                        <input type="text" id="frequency" name="frequency" placeholder="e.g., Weekly, Bi-weekly, Monthly">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredTime1">Preferred Time for Onsite Visit (Option 1)</label>
+                        <input type="text" id="preferredTime1" name="preferredTime1" placeholder="e.g., Monday 10:00 AM - 12:00 PM">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredTime2">Preferred Time for Onsite Visit (Option 2)</label>
+                        <input type="text" id="preferredTime2" name="preferredTime2" placeholder="e.g., Wednesday 2:00 PM - 4:00 PM">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredTime3">Preferred Time for Onsite Visit (Option 3)</label>
+                        <input type="text" id="preferredTime3" name="preferredTime3" placeholder="e.g., Friday 9:00 AM - 11:00 AM">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Details or Special Requests</label>
+                        <textarea id="additionalInfo" name="additionalInfo" placeholder="Tell us more about your cleaning needs..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Request Free Quote</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('intakeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Validate required fields
+            const name = document.getElementById('name').value.trim();
+            const businessName = document.getElementById('businessName').value.trim();
+            const industry = document.getElementById('industry').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const address = document.getElementById('address').value.trim();
+            
+            if (!name || !businessName || !industry || !phone || !email || !address) {
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+                errorMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+            
+            // Collect selected services
+            const selectedServices = [];
+            document.querySelectorAll('input[name="services"]:checked').forEach(checkbox => {
+                selectedServices.push(checkbox.value);
+            });
+            
+            // Build email content
+            const emailBody = `
+NEW COMMERCIAL CLIENT INQUIRY - JET STREAM CLEAN
+
+CONTACT INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━
+Name: ${name}
+Business Name: ${businessName}
+Industry/Business Type: ${industry}
+Phone: ${phone}
+Email: ${email}
+Address: ${address}
+City: ${document.getElementById('city').value}
+State: ${document.getElementById('state').value}
+ZIP: ${document.getElementById('zip').value}
+
+SERVICES INTERESTED IN:
+━━━━━━━━━━━━━━━━━━━━━━
+${selectedServices.length > 0 ? selectedServices.join('\n') : 'No services selected'}
+
+ADDITIONAL INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━
+Square Footage: ${document.getElementById('squareFootage').value || 'Not specified'}
+Desired Frequency: ${document.getElementById('frequency').value || 'Not specified'}
+
+PREFERRED TIMES FOR ONSITE VISIT:
+━━━━━━━━━━━━━━━━━━━━━━
+Option 1: ${document.getElementById('preferredTime1').value || 'Not specified'}
+Option 2: ${document.getElementById('preferredTime2').value || 'Not specified'}
+Option 3: ${document.getElementById('preferredTime3').value || 'Not specified'}
+
+Additional Details: ${document.getElementById('additionalInfo').value || 'None provided'}
+
+━━━━━━━━━━━━━━━━━━━━━━
+Submitted: ${new Date().toLocaleString()}
+            `.trim();
+            
+            // Create mailto link
+            const subject = encodeURIComponent(`New Quote Request from ${businessName}`);
+            const body = encodeURIComponent(emailBody);
+            const mailtoLink = `mailto:thejetstreamclean@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Open mailto
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'block';
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Reset form after a delay
+            setTimeout(() => {
+                form.reset();
+            }, 1000);
+        });
+
+        // Format phone number as user types
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    value = `(${value}`;
+                } else if (value.length <= 6) {
+                    value = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+                } else {
+                    value = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+                }
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
